@@ -1,0 +1,12 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=VotolStudio
+Comment=VOTOL EM motor sürücüsü programlama ve canlı veri
+Exec=@DIR@/run.sh
+Path=@DIR@
+Icon=@DIR@/assets/ui/icon.png
+Terminal=false
+Categories=Development;Engineering;Utility;
+StartupNotify=true
+StartupWMClass=VotolStudio
