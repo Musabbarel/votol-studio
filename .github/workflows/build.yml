@@ -1,6 +1,7 @@
 # Tests VotolStudio on Linux, Windows and macOS, and builds ready-to-run apps.
 # Every push: run the self-test from source and from the built app on all three systems.
-# Pushing a tag like v3.2.0: also publish the apps on the Releases page.
+# Every push to main that passes on all three: publish the apps on the Releases page as
+# release v<APP_VERSION> (the version in main.py). Bump APP_VERSION for a new release.
 name: Test and build
 
 on:
@@ -90,8 +91,28 @@ jobs:
           name: VotolStudio-${{ matrix.name }}
           path: out/*
 
+  release:
+    needs: build
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read version
+        id: ver
+        run: |
+          V=$(python3 -c "import re;print(re.search(r'APP_VERSION = \"([^\"]+)\"', open('main.py', encoding='utf-8').read()).group(1))")
+          echo "tag=v$V" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
       - name: Publish release
-        if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ steps.ver.outputs.tag }}
+          name: VotolStudio ${{ steps.ver.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          body: |
+            Ready-to-run VotolStudio for Windows, macOS (Apple Silicon) and Linux.
+            Installation notes are in the README. Built and self-tested automatically on all three systems.
           files: out/*
