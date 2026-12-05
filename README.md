@@ -1,60 +1,87 @@
 # VotolStudio
 
-> **Bu proje, Ömer Musab Barel tarafından Gebze Teknik Üniversitesi Alfa Eta Elektrikli Araç
-> Takımı bünyesinde geliştirilmiştir.**
+> **This project was developed by Ömer Musab Barel as part of the Gebze Technical University
+> Alfa Eta Electric Vehicle Team.**
 >
-> VotolStudio bağımsız bir projedir; VOTOL ile bir bağlantısı yoktur ve üretici tarafından
-> desteklenmez. Yazılım "olduğu gibi", hiçbir garanti olmadan sunulur (bkz. [LICENSE](LICENSE)).
-> Motor sürücüsüne yanlış değer yazmak motora, bataryaya veya sürücüye zarar verebilir;
-> değerleri yazmadan önce kontrol etmek kullanıcının sorumluluğundadır.
+> VotolStudio is an independent project. It is not affiliated with, endorsed by or supported by
+> VOTOL. The software is provided "as is", without any warranty (see [LICENSE](LICENSE)).
+> Writing wrong values to a motor controller can damage the motor, the battery or the
+> controller; checking the values before writing them is the user's responsibility.
 
-## Ne yapar?
+## What it does
 
-VotolStudio, VOTOL EM serisi (EM-30S, EM-50, EM-100, EM-150, EM-200) motor sürücülerini
-bilgisayardan ayarlamak ve canlı verisini izlemek için Türkçe bir masaüstü uygulamasıdır.
-Üreticinin yalnızca Windows'ta çalışan programının (EM_V60) yerine, Linux'ta da çalışan ve
-aynı seri protokolü konuşan modern bir arayüz sunar. Aynı ayarlar için sürücüye orijinal
-programla bayt bayt aynı paketleri gönderir ve `.ini` ayar dosyaları iki program arasında
-ortaktır.
+VotolStudio is a desktop application for configuring VOTOL EM series motor controllers
+(EM-30S, EM-50, EM-100, EM-150, EM-200) from a computer and for watching their live data.
+It replaces the manufacturer's Windows-only tool (EM_V60) with a modern interface that runs
+on Linux, Windows and macOS and speaks the same serial protocol: for the same settings it
+sends the controller byte-for-byte the same packets as the original tool, and `.ini`
+settings files can be shared between the two programs.
 
-**Ayarlar**
-- Sürücüdeki tüm parametreleri okur, değiştirir ve yazar: batarya ve voltaj korumaları,
-  faz ve bara akımları, gaz kolu aralığı, vitesler, motor ve hall ayarları, 16 port.
-- Her alanın yanında ne işe yaradığını ve önerilen değeri anlatan açıklama vardır.
-- Değiştirilen alanın yanında sürücüdeki eski değer ve **Geri al** düğmesi görünür; menülerde
-  yazılmamış değişiklik sayısı gösterilir. `Ctrl+F` ile ayarlar arasında arama yapılır.
-- Yazmadan önce değişiklik listesi (eski → yeni, birimli) onaya sunulur; akım ve voltaj
-  sınırları gibi riskli alanlar ayrıca işaretlenir.
-- Her yazmadan önce sürücünün ayarları otomatik yedeklenir; son yazmadan önceki ayarlara
-  dönülebilir. Adlandırılmış ayar profilleri kaydedilebilir; bir `.ini` dosyası sürücüdeki
-  ayarlarla yan yana karşılaştırılabilir.
+The user interface is in Turkish.
 
-**Canlı veri**
-- Devir, voltaj, akım, sürücü ve motor sıcaklığı, vites ve durum 250 ms'de bir güncellenir.
-- Aktif arızalar açıklama ve "ne yapmalı" önerisiyle gösterilir.
-- Anlık güç, net enerji (Wh) ve oturum boyunca tepe değerler hesaplanır.
-- Çok serili canlı grafik, CSV kaydı ve kaydedilen CSV'yi açan kayıt görüntüleyici.
-- **Sürüş modu:** tezgâh başında uzaktan okunabilen tam ekran gösterge.
+**Settings**
+- Reads, edits and writes every controller parameter: battery and voltage protection, phase
+  and bus current, throttle range, gears, motor and hall settings, and the 16 I/O ports.
+- Every field has an explanation of what it does and the recommended value.
+- A changed field shows the value stored in the controller next to it, with a **Revert**
+  button; the sidebar shows how many unwritten changes each page has. `Ctrl+F` searches the
+  settings.
+- Before writing, the list of changes (old → new, with units) is shown for confirmation;
+  current and voltage limits are highlighted as risky.
+- The controller's settings are backed up automatically before every write, and you can go
+  back to the settings from before the last write. Named setting profiles can be saved, and
+  an `.ini` file can be compared side by side with the controller's settings.
 
-**Güvenlik**
-- Sürücüden okumadan yazma yapılmaz (sürücünün kendi kalibrasyon baytları korunur).
-- Kullanıcının değiştirmediği alanların baytları aynen korunur.
-- Uygulama açıldığında tüm değerler 0, seçim kutuları "Seçilmedi" olarak başlar; sürücüden
-  okunmadan gerçek değer gösterilmez.
+**Live data**
+- Speed (rpm), voltage, current, controller and motor temperature, gear and state, updated
+  every 250 ms.
+- Active faults are listed with a description and a suggestion of what to check.
+- Instant power, net energy (Wh) and session peak values.
+- Multi-series live chart, CSV recording, and a log viewer that opens saved recordings.
+- **Drive mode:** a full-screen view with large numbers, readable from a distance on the
+  test bench.
 
-## Kurulum (Linux)
+**Safety**
+- Nothing is written before the parameters have been read from the controller, so the
+  controller's own calibration bytes are preserved.
+- Bytes of fields you did not change are written back unchanged.
+- Writing is refused while the motor is turning.
+- When the application starts, every value is 0 and every selection is empty; no real value
+  is shown until it has been read from the controller.
 
-Python 3 ile çalışır (3.11 ve 3.13 sürümleriyle test edildi).
+## Download (no installation needed)
+
+Ready-to-run apps for Windows, macOS and Linux are on the
+[Releases](https://github.com/Musabbarel/votol-studio/releases) page.
+
+- **Windows:** download `VotolStudio-Windows.zip`, unzip it and run `VotolStudio.exe`.
+  The app is not code-signed, so Windows SmartScreen may warn about an unknown publisher:
+  click *More info* → *Run anyway*.
+- **macOS:** download `VotolStudio-macOS.zip`, unzip it and move `VotolStudio.app` to
+  *Applications*. The app is not signed by Apple, so the first time right-click it, choose
+  *Open*, then confirm with *Open*. The build is for Apple Silicon (M1 or newer) Macs; on an
+  Intel Mac run it from source (below).
+- **Linux:** download `VotolStudio-Linux.tar.gz`, extract it and run `./VotolStudio`.
+
+## Run from source
+
+Requires Python 3 (tested with 3.11, 3.12 and 3.13), PyQt6 and pyserial.
 
 ```bash
 git clone https://github.com/Musabbarel/votol-studio.git
 cd votol-studio
-python3 -m pip install -r requirements.txt
-./run.sh
 ```
 
-Dağıtımınız `pip` kurulumuna izin vermiyorsa (externally-managed-environment hatası) sanal
-ortam kullanın:
+| System | How to start |
+| --- | --- |
+| Windows | Install Python from [python.org](https://www.python.org/downloads/) (tick *Add python.exe to PATH*), then double-click `run.bat`. |
+| macOS | Install Python from [python.org](https://www.python.org/downloads/), then double-click `run.command` (or run `./run.command` in Terminal). |
+| Linux | `python3 -m pip install -r requirements.txt`, then `./run.sh`. |
+
+On Windows and macOS the first start creates a private Python environment in the `.venv`
+folder and installs the required packages; later starts are quick. On Linux, if your
+distribution refuses `pip install` (*externally-managed-environment*), use a virtual
+environment:
 
 ```bash
 python3 -m venv .venv
@@ -62,37 +89,42 @@ python3 -m venv .venv
 .venv/bin/python main.py
 ```
 
-Seri porta erişim için kullanıcınız `dialout` grubunda olmalı (komuttan sonra oturumu
-kapatıp açın):
+On Linux, `./kisayol_kur.sh` adds a desktop and application-menu shortcut.
 
-```bash
-sudo usermod -aG dialout $USER
-```
+### Serial port access
 
-Masaüstüne ve uygulama menüsüne simge eklemek için bir kez çalıştırın:
+- **Linux:** your user must be in the `dialout` group:
+  `sudo usermod -aG dialout $USER`, then log out and back in.
+- **Windows:** the cable appears as a `COM` port in Device Manager. If it does not, install
+  the driver for the USB-serial chip in your cable (often CH340/CH341 or CP210x).
+- **macOS:** the cable appears as `/dev/cu.usbserial-…` or `/dev/cu.wchusbserial-…`. Recent
+  macOS versions include drivers for the common chips; older ones may need the chip
+  vendor's driver.
 
-```bash
-./kisayol_kur.sh
-```
+## Usage
 
-Windows ve macOS'ta `python main.py` ile çalıştırılabilir; ancak bu platformlarda test
-edilmemiştir.
+1. Choose the port and baud rate: **9600** for the non-CAN cable, **115200** for the CAN cable.
+2. Click **Bağlan** (Connect); the parameters are read automatically.
+3. Change settings and click **Sürücüye yaz** (Write to controller) to confirm.
+4. Switch the ignition off and on for the changes to take effect.
 
-## Kullanım
+To try the app without hardware, choose **Sanal Sürücü** (virtual controller) in the port
+list, or start it with `--simulator`.
 
-1. Portu ve baud hızını seçin: CAN'sız kablo **9600**, CAN'lı kablo **115200**.
-2. **Bağlan**'a basın; parametreler otomatik okunur.
-3. Ayarları değiştirin, **Sürücüye yaz** ile onaylayın.
-4. Değişikliklerin etkin olması için kontağı kapatıp açın.
+Shortcuts: `Ctrl+R` read, `Ctrl+Shift+W` write, `Ctrl+O` open `.ini`, `Ctrl+S` save `.ini`,
+`Ctrl+F` search settings.
 
-Donanım olmadan denemek için port listesinden **Sanal Sürücü**'yü seçin ya da
-`./run.sh --simulator` ile başlatın.
+Backups and profiles are stored in `~/.local/share/VotolStudio` (Linux),
+`%APPDATA%\VotolStudio` (Windows) or `~/Library/Application Support/VotolStudio` (macOS).
 
-Kısayollar: `Ctrl+R` oku, `Ctrl+Shift+W` yaz, `Ctrl+O` `.ini` aç, `Ctrl+S` `.ini` kaydet,
-`Ctrl+F` ayar ara.
+## Self-test
 
-Yedekler ve profiller `~/.local/share/VotolStudio/` altında saklanır.
+`python main.py --self-test` (or `VotolStudio --self-test` for the downloaded app) checks the
+app against the built-in virtual controller: reading, writing and reading back, backups,
+live data, search, the log viewer and drive mode. It never opens a real serial port. Every
+push to this repository runs it automatically on Linux, Windows and macOS (see the
+*Actions* tab).
 
-## Lisans
+## License
 
-GNU General Public License v3.0. Ayrıntılar için [LICENSE](LICENSE) dosyasına bakın.
+GNU General Public License v3.0. See [LICENSE](LICENSE).

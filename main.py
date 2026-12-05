@@ -759,6 +759,9 @@ class MainWindow(QMainWindow):
 
 
 def main():
+    if "--self-test" in sys.argv:
+        import selftest
+        sys.exit(selftest.run())
     if sys.platform.startswith("linux") and "QT_QPA_PLATFORM" not in os.environ and not os.environ.get("DISPLAY") \
             and not os.environ.get("WAYLAND_DISPLAY"):
         print("Grafik ortam bulunamadı (DISPLAY yok).")
