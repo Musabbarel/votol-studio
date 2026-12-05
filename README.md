@@ -54,7 +54,8 @@ The user interface is in Turkish.
 Ready-to-run apps for Windows, macOS and Linux are on the
 [Releases](https://github.com/Musabbarel/votol-studio/releases) page.
 
-- **Windows:** download `VotolStudio-Windows.zip`, unzip it and run `VotolStudio.exe`.
+- **Windows:** download `VotolStudio-Windows.exe` and run it (the same program is also in
+  `VotolStudio-Windows.zip` together with the README and license).
   The app is not code-signed, so Windows SmartScreen may warn about an unknown publisher:
   click *More info* → *Run anyway*.
 - **macOS:** download `VotolStudio-macOS.zip`, unzip it and move `VotolStudio.app` to

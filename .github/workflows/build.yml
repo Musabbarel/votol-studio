@@ -80,7 +80,8 @@ jobs:
         run: |
           mkdir -p out
           case "$RUNNER_OS" in
-            Windows) 7z a "out/VotolStudio-Windows.zip" ./dist/VotolStudio.exe README.md LICENSE ;;
+            Windows) 7z a "out/VotolStudio-Windows.zip" ./dist/VotolStudio.exe README.md LICENSE
+                     cp dist/VotolStudio.exe out/VotolStudio-Windows.exe ;;
             macOS)   ditto -c -k --keepParent dist/VotolStudio.app "out/VotolStudio-macOS.zip" ;;
             *)       chmod +x dist/VotolStudio
                      tar -czf "out/VotolStudio-Linux.tar.gz" -C dist VotolStudio -C .. README.md LICENSE ;;
@@ -113,6 +114,6 @@ jobs:
           name: VotolStudio ${{ steps.ver.outputs.tag }}
           target_commitish: ${{ github.sha }}
           body: |
-            Ready-to-run VotolStudio for Windows, macOS (Apple Silicon) and Linux.
+            Ready-to-run VotolStudio for Windows, macOS (Apple Silicon) and Linux. On Windows, just download and run VotolStudio-Windows.exe.
             Installation notes are in the README. Built and self-tested automatically on all three systems.
           files: out/*
